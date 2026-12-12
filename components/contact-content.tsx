@@ -5,15 +5,19 @@ import { ContactForm } from "./contact-form";
 
 export function ContactContent() {
   return (
-    <div className="contact-options spot">
-      <span className="eyebrow">PROJECTS · OPPORTUNITIES · DEMO ACCESS</span>
-      <h2>Let’s talk about your next build.</h2>
+    <div className="contact-options">
+      <h2>Send an enquiry</h2>
       <p>
-        Share what you want to build and how I can help. For
-        AI Receptionist access, mention that you would like to try the portfolio
-        demo.
+        Use this form for project enquiries, job opportunities, or access to the
+        AI Receptionist demo.
       </p>
-      <ContactForm deliveryReady={Boolean(process.env.SMTP_USER && process.env.SMTP_PASSWORD && process.env.CONTACT_TO_EMAIL)} />
+      <ContactForm
+        deliveryReady={Boolean(
+          process.env.SMTP_USER &&
+          process.env.SMTP_PASSWORD &&
+          process.env.CONTACT_TO_EMAIL,
+        )}
+      />
       {site.email ? (
         <a className="btn primary contact-email" href={`mailto:${site.email}`}>
           <Mail size={18} aria-hidden="true" />

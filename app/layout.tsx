@@ -8,7 +8,6 @@ import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { Spotlight } from "@/components/spotlight";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -36,8 +35,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
-  themeColor: "#07080b",
+  colorScheme: "light",
+  themeColor: "#f7f5ee",
 };
 
 export default function RootLayout({
@@ -50,12 +49,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <div id="top" />
-        <div className="backdrop" aria-hidden="true">
-          <span className="glow glow-a" />
-          <span className="glow glow-b" />
-          <span className="grid-lines" />
-        </div>
-        <Spotlight />
         <Navigation />
         {children}
         <Footer />

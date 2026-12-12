@@ -89,6 +89,29 @@ test("navigation works across routes", async ({ page, isMobile }) => {
     ).toBeFocused();
   }
 });
+test("project showcase switches screenshots and opens the selected case study", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const showcase = page.getByRole("region", { name: "Project preview" });
+  await expect(
+    showcase.getByRole("button", { name: "AI assistant" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const education = showcase.getByRole("button", { name: "Education" });
+  await education.focus();
+  await page.keyboard.press("Enter");
+  await expect(education).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    showcase.getByRole("img", { name: /Academy dashboard/ }),
+  ).toBeVisible();
+  await showcase.getByRole("button", { name: "Client feedback" }).click();
+  await expect(education).toHaveAttribute("aria-pressed", "false");
+  await expect(showcase.getByRole("status")).toContainText("Design Review");
+  await showcase
+    .getByRole("link", { name: "Design Review & Client Feedback" })
+    .click();
+  await expect(page).toHaveURL(/\/projects\/design-review-client-feedback$/);
+});
 test("contact form submits and reports delivery status", async ({
   page,
 }) => {
@@ -309,6 +332,7 @@ test("project thumbnails fill their cards while screenshots keep their proportio
   for (const thumbnail of await thumbnails.all()) {
     const showFullFrame = await thumbnail.evaluate((image) => Boolean(image.closest(".video-preview, .academy")));
     await expect(thumbnail).toHaveCSS("object-fit", showFullFrame ? "contain" : "cover");
+    await expect(thumbnail.locator("..")).toHaveCSS("position", "relative");
   }
 
   await page.goto("/projects/mobile-app-marketing-lead-capture");

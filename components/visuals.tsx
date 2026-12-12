@@ -9,7 +9,11 @@ const defaultFlow = [
 ];
 
 /** Illustrative workflow shown for projects that have no real screenshot yet. */
-function FlowIllustration({ steps = defaultFlow }: { steps?: Project["flow"] }) {
+function FlowIllustration({
+  steps = defaultFlow,
+}: {
+  steps?: Project["flow"];
+}) {
   return (
     <div className="ui automation-ui" aria-hidden="true">
       {steps.map((step, index) => (
@@ -27,60 +31,6 @@ function FlowIllustration({ steps = defaultFlow }: { steps?: Project["flow"] }) 
   );
 }
 
-export function WorkspaceVisual() {
-  return (
-    <div
-      className="hero-composition"
-      aria-label="AI Receptionist project preview"
-    >
-      <div className="hero-halo" aria-hidden="true" />
-      <div className="hero-browser">
-        <div className="browser-bar">
-          <i />
-          <i />
-          <i />
-          <span>ai-receptionist / demo</span>
-        </div>
-        <Image
-          className="hero-product-image"
-          src="/images/projects/ai-receptionist-demo-poster-4.webp"
-          width={1280}
-          height={720}
-          sizes="(max-width: 1000px) 90vw, 45vw"
-          preload
-          alt="Frame from the Nova Digital AI Receptionist demo showing a service enquiry"
-        />
-        <p className="hero-capture-caption">
-          Frame from the demo video
-        </p>
-      </div>
-      <div className="hero-chip hero-chip-flow">
-        <small>AUTOMATION FLOW</small>
-        <div className="flow-dots" aria-hidden="true">
-          <i />
-          <span />
-          <i />
-          <span />
-          <i />
-        </div>
-        <strong>Lead → Calendar → Email</strong>
-      </div>
-      <div className="hero-chip hero-chip-proof">
-        <b>01</b>
-        <span>
-          Featured build
-          <strong>AI Receptionist</strong>
-        </span>
-      </div>
-      <div className="hero-chip hero-chip-stack" aria-hidden="true">
-        <span>n8n</span>
-        <span>OpenAI</span>
-        <span>Vercel</span>
-      </div>
-    </div>
-  );
-}
-
 export function ProjectVisual({
   project,
   priority = false,
@@ -91,7 +41,9 @@ export function ProjectVisual({
   sizes?: string;
 }) {
   return (
-    <div className={`preview ${project.visual}${project.video ? " video-preview" : ""}`}>
+    <div
+      className={`preview ${project.visual}${project.video ? " video-preview" : ""}`}
+    >
       {project.image ? (
         <>
           <Image
