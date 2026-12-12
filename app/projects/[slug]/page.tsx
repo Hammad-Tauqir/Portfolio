@@ -37,19 +37,17 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main id="main-content">
       <section className="wrap case-hero">
-        <span className="page-glow" aria-hidden="true" />
         <div>
           <Link className="back" href="/projects">
             ← ALL PROJECTS
           </Link>
           <div className="eyebrow case-eyebrow">
-            {String(index + 1).padStart(2, "0")} /{" "}
             {project.categories.join(" + ")} ·{" "}
             {project.status === "In Progress" ? "In progress" : project.context}
           </div>
           <h1>
             {project.name}
-            <span className="gradient-text">.</span>
+            <span className="accent">.</span>
           </h1>
           {project.subtitle && (
             <p className="case-subtitle">{project.subtitle}</p>
@@ -72,16 +70,6 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </div>
         <div className="case-visual">
-          <div className="browser-bar">
-            <i />
-            <i />
-            <i />
-            <span>
-              {project.demo
-                ? project.demo.replace(/^https?:\/\//, "").replace(/\/$/, "")
-                : project.slug}
-            </span>
-          </div>
           <ProjectVisual project={project} priority />
         </div>
       </section>
@@ -167,7 +155,7 @@ export default async function ProjectPage({ params }: Props) {
           <span className="eyebrow">PROJECT BREAKDOWN</span>
           <h2>
             The thinking behind the{" "}
-            <span className="gradient-text">build.</span>
+            <span className="accent">build.</span>
           </h2>
           <p>
             {project.categories.join(" · ")} ·{" "}

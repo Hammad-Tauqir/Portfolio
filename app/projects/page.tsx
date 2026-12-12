@@ -13,16 +13,15 @@ export default function ProjectsPage() {
   return (
     <main id="main-content">
       <section className="wrap page-head">
-        <span className="page-glow" aria-hidden="true" />
-        <span className="eyebrow">PROJECTS / SELECTED BUILDS</span>
+        <span className="eyebrow">Portfolio</span>
         <h1>
           Explore the
           <br />
-          <span className="gradient-text">projects.</span>
+          <span className="accent">projects.</span>
         </h1>
         <p>
-          Browse the work below. Open any project for the problem, what I built,
-          technologies, and available screenshots or demos.
+          Web apps, business websites, and automations, with notes on what I
+          built and demos you can explore.
         </p>
       </section>
       <section className="wrap all-projects" aria-label="Projects">

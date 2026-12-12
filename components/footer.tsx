@@ -28,9 +28,6 @@ export function Footer() {
             <SocialLinks />
           </div>
         </div>
-        <p className="footer-wordmark" aria-hidden="true">
-          {site.name}
-        </p>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} {site.name}. Designed &amp; built in

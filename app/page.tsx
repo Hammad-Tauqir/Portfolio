@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  GraduationCap,
-  Briefcase,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, GraduationCap, Briefcase, MapPin } from "lucide-react";
 import { site } from "@/config/site";
 import { skills } from "@/data/skills";
 import { experience } from "@/data/experience";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
-import { WorkspaceVisual } from "@/components/visuals";
-import { Reveal } from "@/components/reveal";
+import { ProjectShowcase } from "@/components/project-showcase";
 import { ContactContent } from "@/components/contact-content";
 import { FeaturedProject } from "@/components/project-card";
 import { SectionTitle } from "@/components/section-title";
@@ -25,18 +18,12 @@ export const metadata: Metadata = {
 };
 
 const featured = projects.filter((project) => project.featured);
-const technologies = [...new Set(skills.flatMap((skill) => skill.items))];
-const stats = [
-  {
-    value: projects.filter((project) => project.status === "Completed").length,
-    label: "Completed builds",
-  },
-  { value: technologies.length, label: "Technologies in my toolkit" },
-  {
-    value: site.education.graduated.split(" ").pop(),
-    label: `CS graduate · ${site.education.shortSchool}`,
-  },
-];
+const leadProject = featured.find(
+  (project) => project.slug === "ai-receptionist",
+);
+const selectedWork = leadProject
+  ? [leadProject, ...featured.filter((project) => project !== leadProject)]
+  : featured;
 
 export default function HomePage() {
   const job = experience[0];
@@ -44,138 +31,83 @@ export default function HomePage() {
     <main id="main-content">
       <section className="wrap hero" aria-label="Introduction">
         <div className="hero-copy">
-          <Reveal>
-            <p className="status-badge">
-              <span className="pulse" aria-hidden="true" />
-              {site.availability} · {site.location}
-            </p>
-            <h1>
-              I build websites and{" "}
-              <em className="gradient-text">automations</em> that make business
-              easier.
-            </h1>
-            <p className="hero-intro">{site.heroIntro}</p>
-            <div className="actions">
-              <Link className="btn primary" href="/projects">
-                View projects <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-              <Link className="btn secondary" href="#contact">
-                Contact me
-              </Link>
-              {site.github && (
-                <a
-                  className="icon-btn"
-                  href={site.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile (opens in a new tab)"
-                >
-                  <Github size={18} />
-                </a>
-              )}
-            </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <dl className="hero-stats">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          <p className="eyebrow">
+            Full-stack developer &amp; automation builder
+          </p>
+          <h1>
+            I build websites and automations that <em>make business easier.</em>
+          </h1>
+          <p className="hero-intro">
+            I’m Hammad Tauqir, a developer in Lahore. I build web apps and
+            connect the tools businesses use to capture leads, book
+            appointments, and manage day-to-day work.
+          </p>
+          <div className="actions">
+            <Link className="btn primary" href="#work">
+              Selected work <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+            <Link className="btn secondary" href="#contact">
+              Contact me
+            </Link>
+            {site.github && (
+              <a
+                className="icon-btn"
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile (opens in a new tab)"
+              >
+                <Github size={18} />
+              </a>
+            )}
+          </div>
+          <p className="status-badge">
+            <span className="pulse" aria-hidden="true" />
+            {site.availability}
+          </p>
         </div>
-        <Reveal delay={0.1} className="hero-visual">
-          <WorkspaceVisual />
-        </Reveal>
+        <ProjectShowcase />
       </section>
 
-      <div className="marquee" aria-label="Technologies I work with">
-        <div className="marquee-track">
-          {[...technologies, ...technologies].map((tech, index) => (
-            <span key={index} aria-hidden={index >= technologies.length}>
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <section className="wrap section" id="work">
-        <Reveal>
-          <SectionTitle
-            eyebrow="01 / SELECTED WORK"
-            title={
-              <>
-                Projects I&apos;m{" "}
-                <span className="gradient-text">proud of.</span>
-              </>
-            }
-            description="From AI assistants and developer tools to education platforms and team products — a few builds that show how I think and ship."
-          />
-        </Reveal>
+        <div className="work-heading">
+          <h2>Selected work</h2>
+          <Link className="editorial-link" href="/projects">
+            All {projects.length} projects{" "}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
         <div className="feature-list">
-          {featured.map((project) => (
-            <Reveal key={project.slug}>
-              <FeaturedProject
-                project={project}
-                number={projects.indexOf(project) + 1}
-              />
-            </Reveal>
+          {selectedWork.map((project) => (
+            <FeaturedProject key={project.slug} project={project} />
           ))}
         </div>
-        <Reveal className="section-more">
-          <Link className="btn secondary" href="/projects">
-            Browse all {projects.length} projects{" "}
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </Reveal>
       </section>
 
       <section className="wrap section" id="services">
-        <Reveal>
-          <SectionTitle
-            eyebrow="02 / WHAT I CAN BUILD"
-            title={
-              <>
-                Practical digital work,{" "}
-                <span className="gradient-text">end to end.</span>
-              </>
-            }
-            description="Clear scope, thoughtful implementation, and systems that fit how the business actually works."
-          />
-        </Reveal>
+        <div>
+          <SectionTitle eyebrow="Services" title="What I can build" />
+        </div>
         <div className="service-list">
-          {services.map((service, index) => (
-            <Reveal key={service.title} delay={index * 0.08}>
-              <article className="service-card spot">
-                <span className="service-icon">
-                  <SkillIcon name={service.icon} />
-                </span>
-                <span className="service-num">0{index + 1}</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </article>
-            </Reveal>
+          {services.map((service) => (
+            <article className="service-card" key={service.title}>
+              <span className="service-icon">
+                <SkillIcon name={service.icon} />
+              </span>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </article>
           ))}
         </div>
       </section>
 
       <section className="wrap section" id="about">
-        <Reveal>
-          <SectionTitle
-            eyebrow="03 / ABOUT"
-            title={
-              <>
-                A developer who cares about the{" "}
-                <span className="gradient-text">whole experience.</span>
-              </>
-            }
-          />
-        </Reveal>
+        <div>
+          <SectionTitle eyebrow="About" title="A bit about me" />
+        </div>
         <div className="bento">
-          <Reveal className="bento-about">
-            <div className="bento-card spot">
+          <div className="bento-about">
+            <div className="bento-card">
               <div className="avatar" aria-hidden="true">
                 HT
               </div>
@@ -183,9 +115,9 @@ export default function HomePage() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-          </Reveal>
-          <Reveal className="bento-edu" delay={0.08}>
-            <div className="bento-card spot">
+          </div>
+          <div className="bento-edu">
+            <div className="bento-card">
               <span className="bento-icon">
                 <GraduationCap size={20} aria-hidden="true" />
               </span>
@@ -196,9 +128,9 @@ export default function HomePage() {
                 Graduated {site.education.graduated}
               </span>
             </div>
-          </Reveal>
-          <Reveal className="bento-place" delay={0.12}>
-            <div className="bento-card spot">
+          </div>
+          <div className="bento-place">
+            <div className="bento-card">
               <span className="bento-icon">
                 <MapPin size={20} aria-hidden="true" />
               </span>
@@ -209,9 +141,9 @@ export default function HomePage() {
                 {site.availability}
               </span>
             </div>
-          </Reveal>
-          <Reveal className="bento-job" delay={0.16}>
-            <div className="bento-card spot">
+          </div>
+          <div className="bento-job">
+            <div className="bento-card">
               <span className="bento-icon">
                 <Briefcase size={20} aria-hidden="true" />
               </span>
@@ -227,26 +159,18 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="wrap section" id="skills">
-        <Reveal>
-          <SectionTitle
-            eyebrow="04 / CAPABILITIES"
-            title={
-              <>
-                A useful, <span className="gradient-text">modern toolkit.</span>
-              </>
-            }
-            description="The languages, frameworks, and services I reach for to take an idea from interface to deployment."
-          />
-        </Reveal>
+        <div>
+          <SectionTitle eyebrow="Skills" title="Tools I work with" />
+        </div>
         <div className="skill-groups">
-          {skills.map((skill, index) => (
-            <Reveal key={skill.name} delay={index * 0.06}>
-              <div className="skill-card spot">
+          {skills.map((skill) => (
+            <div key={skill.name}>
+              <div className="skill-card">
                 <div className="skill-head">
                   <span className="bento-icon">
                     <SkillIcon name={skill.icon} />
@@ -260,27 +184,22 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
 
       <section className="wrap section" id="contact">
         <div className="contact-panel">
-          <Reveal className="contact-intro">
-            <span className="eyebrow">05 / START A CONVERSATION</span>
-            <h2>
-              Have a useful idea?{" "}
-              <span className="gradient-text">Let’s build it well.</span>
-            </h2>
+          <div className="contact-intro">
+            <span className="eyebrow">Contact</span>
+            <h2>What are you working on?</h2>
             <p>
               Tell me about the website, business tool, or automation you have
               in mind.
             </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ContactContent />
-          </Reveal>
+          </div>
+          <ContactContent />
         </div>
       </section>
     </main>

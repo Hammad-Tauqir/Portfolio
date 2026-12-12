@@ -60,7 +60,7 @@ export function ProjectLinks({ project }: { project: Project }) {
 /** Short archive card: the whole card links to the full project page. */
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="workcard compact-project spot">
+    <article className="workcard compact-project">
       <Link
         className="compact-project-link"
         href={`/projects/${project.slug}`}
@@ -97,7 +97,10 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </Link>
       {(project.video || project.videoEmbed) && (
-        <Link className="compact-watch-demo" href={`/projects/${project.slug}#demo-video`}>
+        <Link
+          className="compact-watch-demo"
+          href={`/projects/${project.slug}#demo-video`}
+        >
           Watch Demo <ArrowRight size={15} aria-hidden="true" />
         </Link>
       )}
@@ -106,49 +109,30 @@ export function ProjectCard({ project }: { project: Project }) {
 }
 
 /** Large home-page showcase row for featured work. */
-export function FeaturedProject({
-  project,
-  number,
-}: {
-  project: Project;
-  number: number;
-}) {
+export function FeaturedProject({ project }: { project: Project }) {
   const href = `/projects/${project.slug}`;
   return (
-    <article className="feature spot">
+    <article className="feature">
       <Link
         className="feature-media"
         href={href}
         tabIndex={-1}
         aria-hidden="true"
       >
-        <div className="browser-bar">
-          <i />
-          <i />
-          <i />
-          <span>{project.slug}</span>
-        </div>
         <ProjectVisual
           project={project}
-          sizes="(max-width: 900px) 100vw, 55vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 45vw"
         />
       </Link>
       <div className="feature-body">
         <div className="feature-meta">
-          <span className="feature-num">{String(number).padStart(2, "0")}</span>
-          <span>{project.categories.join(" · ")}</span>
+          <span>{project.categories[0]}</span>
           <span>{project.context}</span>
         </div>
         <h3>
           <Link href={href}>{project.name}</Link>
         </h3>
-        {project.subtitle && <p className="feature-sub">{project.subtitle}</p>}
-        <p>{project.summary}</p>
-        <div className="tags">
-          {project.stack.slice(0, 6).map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-        </div>
+        <p>{project.teaser || project.summary}</p>
         <div className="feature-actions">
           <Link className="btn ghost" href={href}>
             View case study <ArrowUpRight size={16} aria-hidden="true" />
