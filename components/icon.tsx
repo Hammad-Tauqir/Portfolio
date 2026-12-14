@@ -6,7 +6,13 @@ const icons = {
   automation: Workflow,
   tools: Wrench,
 };
-export function SkillIcon({ name }: { name: keyof typeof icons }) {
+export function SkillIcon({
+  name,
+  size = 20,
+}: {
+  name: keyof typeof icons;
+  size?: number;
+}) {
   const Icon = icons[name];
-  return <Icon size={20} aria-hidden="true" />;
+  return <Icon size={size} strokeWidth={1.6} aria-hidden="true" />;
 }

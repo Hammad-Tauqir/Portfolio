@@ -13,14 +13,10 @@ export default function ProjectsPage() {
   return (
     <main id="main-content">
       <section className="wrap page-head">
-        <span className="eyebrow">Portfolio</span>
-        <h1>
-          Explore the
-          <br />
-          <span className="accent">projects.</span>
-        </h1>
+        <p className="eyebrow">Selected work</p>
+        <h1>Projects &amp; case studies</h1>
         <p>
-          Web apps, business websites, and automations, with notes on what I
+          Web apps, business websites, and AI automations, with notes on what I
           built and demos you can explore.
         </p>
       </section>

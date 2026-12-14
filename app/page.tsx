@@ -1,99 +1,129 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, GraduationCap, Briefcase, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { site } from "@/config/site";
 import { skills } from "@/data/skills";
 import { experience } from "@/data/experience";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
-import { ProjectShowcase } from "@/components/project-showcase";
-import { ContactContent } from "@/components/contact-content";
-import { FeaturedProject } from "@/components/project-card";
-import { SectionTitle } from "@/components/section-title";
+import { FeaturedProject, ProjectCard } from "@/components/project-card";
 import { SkillIcon } from "@/components/icon";
-import { Github } from "@/components/social-icons";
+import { SocialLinks } from "@/components/links";
 
 export const metadata: Metadata = {
   ...(site.url ? { alternates: { canonical: site.url } } : {}),
 };
 
-const featured = projects.filter((project) => project.featured);
-const leadProject = featured.find(
-  (project) => project.slug === "ai-receptionist",
+const leadSlug = "ai-voice-receptionist";
+const leadProject = projects.find((project) => project.slug === leadSlug);
+const selectedWork = projects.filter(
+  (project) => project.featured && project.slug !== leadSlug,
 );
-const selectedWork = leadProject
-  ? [leadProject, ...featured.filter((project) => project !== leadProject)]
-  : featured;
+
+/** Shown in the hero until a profile photo is configured in config/site.ts. */
+const heroShots = [
+  {
+    src: "/images/projects/ai-receptionist.webp",
+    alt: "AI Receptionist landing page and chat interface",
+  },
+  {
+    src: "/images/projects/academy-dashboard.png",
+    alt: "Concept Science Academy dashboard with fee collection summaries",
+  },
+  {
+    src: "/images/projects/design-review-dashboard.png",
+    alt: "Design review platform dashboard with a grid of client projects",
+  },
+];
+
+const stats = [
+  { value: String(projects.length), label: "Detailed case studies" },
+  { value: "Web + AI", label: "Full stack and automation" },
+  { value: site.education.shortSchool, label: `${site.education.degree}, 2026` },
+  { value: "GMT+5", label: site.location },
+];
 
 export default function HomePage() {
-  const job = experience[0];
   return (
     <main id="main-content">
       <section className="wrap hero" aria-label="Introduction">
         <div className="hero-copy">
-          <p className="eyebrow">
-            Full-stack developer &amp; automation builder
-          </p>
-          <h1>
-            I build websites and automations that <em>make business easier.</em>
-          </h1>
+          <p className="eyebrow">Full-stack developer · AI automation</p>
+          <h1>I turn business problems into web apps and AI agents that work.</h1>
           <p className="hero-intro">
-            I’m Hammad Tauqir, a developer in Lahore. I build web apps and
-            connect the tools businesses use to capture leads, book
-            appointments, and manage day-to-day work.
+            I’m Hammad, a developer from Lahore. I build full products with
+            React, Next.js, Django and Node — and AI voice agents that answer
+            calls and book jobs for you.
           </p>
           <div className="actions">
-            <Link className="btn primary" href="#work">
-              Selected work <ArrowUpRight size={17} aria-hidden="true" />
+            <Link className="btn btn-primary btn-lg" href="/contact">
+              Start a project
             </Link>
-            <Link className="btn secondary" href="#contact">
-              Contact me
-            </Link>
-            {site.github && (
-              <a
-                className="icon-btn"
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile (opens in a new tab)"
+            {leadProject && (
+              <Link
+                className="btn btn-outline btn-lg"
+                href={`/projects/${leadProject.slug}#demo-video`}
               >
-                <Github size={18} />
-              </a>
+                <Play size={16} className="icon-accent" fill="currentColor" aria-hidden="true" />
+                Watch AI agent demo
+              </Link>
             )}
           </div>
-          <p className="status-badge">
-            <span className="pulse" aria-hidden="true" />
-            {site.availability}
+        </div>
+
+        <div className="hero-visual">
+          {site.profileImage ? (
+            <div className="hero-photo">
+              <Image
+                src={site.profileImage}
+                alt={`Portrait of ${site.name}`}
+                fill
+                sizes="(max-width: 960px) 100vw, 480px"
+                preload
+              />
+            </div>
+          ) : (
+            <div className="hero-mosaic" aria-label="Screens from recent projects" role="img">
+              {heroShots.map((shot, index) => (
+                <div className="hero-shot" key={shot.src}>
+                  <Image
+                    src={shot.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 960px) 100vw, 480px"
+                    preload={index === 0}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+          <p className="availability">
+            <span className="dot" aria-hidden="true" />
+            Available for new projects
           </p>
         </div>
-        <ProjectShowcase />
       </section>
 
-      <section className="wrap section" id="work">
-        <div className="work-heading">
-          <h2>Selected work</h2>
-          <Link className="editorial-link" href="/projects">
-            All {projects.length} projects{" "}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="feature-list">
-          {selectedWork.map((project) => (
-            <FeaturedProject key={project.slug} project={project} />
-          ))}
-        </div>
+      <section className="wrap stats" aria-label="At a glance">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <p className="stat-value">{stat.value}</p>
+            <p className="stat-label">{stat.label}</p>
+          </div>
+        ))}
       </section>
 
       <section className="wrap section" id="services">
-        <div>
-          <SectionTitle eyebrow="Services" title="What I can build" />
-        </div>
-        <div className="service-list">
+        <p className="eyebrow">Services</p>
+        <h2>What I can build for you</h2>
+        <div className="service-grid">
           {services.map((service) => (
-            <article className="service-card" key={service.title}>
-              <span className="service-icon">
-                <SkillIcon name={service.icon} />
-              </span>
+            <article
+              className={`service-card${service.icon === "automation" ? " highlight" : ""}`}
+              key={service.title}
+            >
+              <SkillIcon name={service.icon} size={40} />
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </article>
@@ -101,105 +131,102 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="wrap section" id="about">
-        <div>
-          <SectionTitle eyebrow="About" title="A bit about me" />
+      <section className="wrap section" id="work">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2>Projects I’ve shipped</h2>
+          </div>
+          <Link className="arrow-link" href="/projects">
+            All {projects.length} projects <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </div>
-        <div className="bento">
-          <div className="bento-about">
-            <div className="bento-card">
-              <div className="avatar" aria-hidden="true">
-                HT
-              </div>
-              {site.about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-          <div className="bento-edu">
-            <div className="bento-card">
-              <span className="bento-icon">
-                <GraduationCap size={20} aria-hidden="true" />
-              </span>
-              <small>EDUCATION</small>
-              <strong>{site.education.degree}</strong>
-              <span>{site.education.school}</span>
-              <span className="bento-pill">
-                Graduated {site.education.graduated}
-              </span>
-            </div>
-          </div>
-          <div className="bento-place">
-            <div className="bento-card">
-              <span className="bento-icon">
-                <MapPin size={20} aria-hidden="true" />
-              </span>
-              <small>BASED IN</small>
-              <strong>{site.location}</strong>
-              <span className="status-inline">
-                <span className="pulse" aria-hidden="true" />
-                {site.availability}
-              </span>
-            </div>
-          </div>
-          <div className="bento-job">
-            <div className="bento-card">
-              <span className="bento-icon">
-                <Briefcase size={20} aria-hidden="true" />
-              </span>
-              <small>EXPERIENCE</small>
-              <strong>{job.role}</strong>
-              <span>
-                {job.company}
-                {job.dates && ` · ${job.dates}`}
-              </span>
-              <ul>
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap section" id="skills">
-        <div>
-          <SectionTitle eyebrow="Skills" title="Tools I work with" />
-        </div>
-        <div className="skill-groups">
-          {skills.map((skill) => (
-            <div key={skill.name}>
-              <div className="skill-card">
-                <div className="skill-head">
-                  <span className="bento-icon">
-                    <SkillIcon name={skill.icon} />
-                  </span>
-                  <small>{skill.label}</small>
-                </div>
-                <h3>{skill.name}</h3>
-                <ul className="chips">
-                  {skill.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+        {leadProject && <FeaturedProject project={leadProject} />}
+        <div className="card-grid two">
+          {selectedWork.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </section>
 
-      <section className="wrap section" id="contact">
-        <div className="contact-panel">
-          <div className="contact-intro">
-            <span className="eyebrow">Contact</span>
-            <h2>What are you working on?</h2>
+      <section className="wrap section" id="about">
+        <div className="about-intro">
+          <div>
+            <p className="eyebrow">About</p>
+            <h2>A bit about me</h2>
+          </div>
+          <div className="about-text">
+            {site.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="about-columns">
+          <div>
+            <p className="eyebrow">Experience</p>
+            <h3 className="column-title">Where I’ve worked</h3>
+            <ol className="timeline">
+              {experience.map((job) => (
+                <li key={job.company}>
+                  <p className="timeline-date">{job.dates || "Professional experience"}</p>
+                  <h4>{job.company}</h4>
+                  <p className="timeline-role">{job.role}</p>
+                  <ul>
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+              <li>
+                <p className="timeline-date">
+                  Education · Graduated {site.education.graduated}
+                </p>
+                <h4>{site.education.shortSchool}</h4>
+                <p className="timeline-role">
+                  {site.education.degree} · {site.education.school}
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div id="skills">
+            <p className="eyebrow">Stack</p>
+            <h3 className="column-title">Tools I use</h3>
+            <dl className="stack-table">
+              {skills.map((skill) => (
+                <div key={skill.name}>
+                  <dt>{skill.name}</dt>
+                  <dd>{skill.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap" id="contact">
+        <div className="cta-panel">
+          <div className="cta-copy">
+            <p className="eyebrow">Contact</p>
+            <h2>Have a project in mind? Let’s talk.</h2>
             <p>
               Tell me about the website, business tool, or automation you have
-              in mind.
+              in mind, and I’ll come back with a clear plan.
             </p>
           </div>
-          <ContactContent />
+          <div className="cta-actions">
+            {site.email ? (
+              <a className="btn btn-dark btn-lg" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            ) : (
+              <Link className="btn btn-dark btn-lg" href="/contact">
+                Send an enquiry <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            )}
+            <SocialLinks className="on-accent" />
+          </div>
         </div>
       </section>
     </main>

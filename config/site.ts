@@ -12,12 +12,12 @@ export const site = {
     "I'm a Computer Science graduate from FAST-NUCES with hands-on experience in both web development and AI automation. At MetaViz Studio, I worked on responsive web applications and connected marketing tools with booking and lead workflows.",
     "I build websites, full-stack applications, and AI-powered workflows for tasks such as answering enquiries, capturing leads, and managing appointments. I'm interested in opportunities where I can contribute across web development and AI automation.",
   ],
-  email: "", // TODO: Add professional email
+  email: "hammadtauqir@gmail.com",
   github: "https://github.com/Hammad-Tauqir",
-  linkedin: "", // TODO: Add LinkedIn URL
-  upwork: "", // TODO: Add Upwork URL
+  linkedin: "https://www.linkedin.com/in/hammad-tauqir/",
+  upwork: "",
   cv: "", // TODO: Add CV file to public/documents/hammad-tauqir-cv.pdf, then set '/documents/hammad-tauqir-cv.pdf'
-  profileImage: "", // TODO: Add public/images/profile/hammad-tauqir.webp, then set '/images/profile/hammad-tauqir.webp'
+  profileImage: "/images/profile/hammad-tauqir.jpg",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, ""),
   education: {
     degree: "BS Computer Science",

@@ -11,11 +11,11 @@ test("four page layouts render without overflow or browser errors", async ({
     [
       "home",
       "/",
-      "I build websites and automations that make business easier.",
+      "I turn business problems into web apps and AI agents that work.",
     ],
-    ["projects", "/projects", "Explore the projects."],
-    ["detail", "/projects/concept-science-academy", "Concept Science Academy."],
-    ["contact", "/contact", "Let’s build something genuinely useful."],
+    ["projects", "/projects", "Projects & case studies"],
+    ["detail", "/projects/concept-science-academy", "Concept Science Academy"],
+    ["contact", "/contact", "Have a project in mind? Let’s talk."],
   ]) {
     const response = await page.goto(url);
     expect(response?.status()).toBe(200);
@@ -89,28 +89,23 @@ test("navigation works across routes", async ({ page, isMobile }) => {
     ).toBeFocused();
   }
 });
-test("project showcase switches screenshots and opens the selected case study", async ({
+test("home features the voice agent demo and links to every project", async ({
   page,
 }) => {
   await page.goto("/");
-  const showcase = page.getByRole("region", { name: "Project preview" });
-  await expect(
-    showcase.getByRole("button", { name: "AI assistant" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  const education = showcase.getByRole("button", { name: "Education" });
-  await education.focus();
-  await page.keyboard.press("Enter");
-  await expect(education).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    showcase.getByRole("img", { name: /Academy dashboard/ }),
-  ).toBeVisible();
-  await showcase.getByRole("button", { name: "Client feedback" }).click();
-  await expect(education).toHaveAttribute("aria-pressed", "false");
-  await expect(showcase.getByRole("status")).toContainText("Design Review");
-  await showcase
-    .getByRole("link", { name: "Design Review & Client Feedback" })
-    .click();
-  await expect(page).toHaveURL(/\/projects\/design-review-client-feedback$/);
+  const demo = page.getByRole("link", { name: "Watch AI agent demo" });
+  await expect(demo).toHaveAttribute(
+    "href",
+    "/projects/ai-voice-receptionist#demo-video",
+  );
+  await expect(page.locator("#work .featured")).toHaveCount(1);
+  await expect(page.locator("#work .workcard")).toHaveCount(4);
+  await page.getByRole("link", { name: /All 6 projects/ }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await page.goto("/");
+  await demo.click();
+  await expect(page).toHaveURL(/\/projects\/ai-voice-receptionist#demo-video$/);
+  await expect(page.locator("#demo-video iframe")).toBeVisible();
 });
 test("contact form submits and reports delivery status", async ({
   page,
@@ -160,11 +155,11 @@ test("contact form submits and reports delivery status", async ({
     page.locator('.contact-options a[href="https://github.com/Hammad-Tauqir"]'),
   ).toBeVisible();
   await page.goto("/");
-  await expect(page.getByRole("form", { name: "Project enquiry form" })).toBeVisible();
+  await expect(page.locator("#contact .cta-panel")).toBeVisible();
   await page.goto("/projects/ai-receptionist");
   await page.getByRole("link", { name: "Request Demo Access" }).click();
-  await expect(page).toHaveURL(/\/#contact$/);
-  await expect(page.locator("#contact .contact-options")).toBeVisible();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.getByRole("form", { name: "Project enquiry form" })).toBeVisible();
 });
 
 test("contact endpoint validates enquiries", async ({ request }) => {
@@ -354,7 +349,7 @@ test("project thumbnails fill their cards while screenshots keep their proportio
 
 test("academy keeps its logo cover and shows its demo and screenshots", async ({ page }) => {
   await page.goto("/");
-  const featured = page.locator(".feature").filter({ has: page.getByRole("heading", { name: "Concept Science Academy", exact: true }) });
+  const featured = page.locator("#work .workcard").filter({ has: page.getByRole("heading", { name: "Concept Science Academy", exact: true }) });
   await expect(featured.getByRole("link", { name: "Watch Demo" })).toHaveAttribute("href", "/projects/concept-science-academy#demo-video");
   await page.goto("/projects");
   const card = page.locator(".workcard").filter({ has: page.getByRole("heading", { name: "Concept Science Academy", exact: true }) });
@@ -455,8 +450,8 @@ test("project archive keeps cards short and links to full details", async ({
 }, testInfo) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator(".workcard")).toHaveCount(0);
-  await expect(page.locator(".feature").filter({ has: page.getByRole("heading", { name: "AI Receptionist", exact: true }) }).getByRole("link", { name: "Watch Demo" })).toHaveAttribute(
+  await expect(page.locator("#work .workcard")).toHaveCount(4);
+  await expect(page.locator("#work .workcard").filter({ has: page.getByRole("heading", { name: "AI Receptionist", exact: true }) }).getByRole("link", { name: "Watch Demo" })).toHaveAttribute(
     "href",
     "/projects/ai-receptionist#demo-video",
   );
@@ -464,18 +459,18 @@ test("project archive keeps cards short and links to full details", async ({
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Open navigation" }).click();
   }
-  await navigation.getByRole("link", { name: "Projects" }).click();
+  await navigation.getByRole("link", { name: "Work" }).click();
   await expect(page).toHaveURL(/\/projects$/);
-  await expect(page.locator(".case-study-grid .workcard")).toHaveCount(6);
+  await expect(page.locator(".card-grid .workcard")).toHaveCount(6);
   const novaCard = page
-    .locator(".case-study-grid .workcard")
+    .locator(".card-grid .workcard")
     .filter({ has: page.getByRole("heading", { name: "AI Receptionist", exact: true }) });
   if (testInfo.project.name === "desktop") {
     await expect(
-      page.locator(".case-study-grid .workcard").first(),
+      page.locator(".card-grid .workcard").first(),
     ).toBeInViewport();
   }
-  await page.locator(".case-study-grid").screenshot({
+  await page.locator(".card-grid").screenshot({
     path: testInfo.outputPath("case-studies-grid.png"),
     style: ".site-header, .skip-link { visibility: hidden !important; }",
   });
