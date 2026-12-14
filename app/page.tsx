@@ -154,6 +154,20 @@ export default function HomePage() {
           <div>
             <p className="eyebrow">About</p>
             <h2>A bit about me</h2>
+            {site.profileImage && (
+              <div className="about-profile">
+                <Image
+                  src={site.profileImage}
+                  alt={`${site.name}, profile photo`}
+                  width={72}
+                  height={72}
+                />
+                <div>
+                  <p className="about-name">{site.name}</p>
+                  <p className="about-role">{site.title}</p>
+                </div>
+              </div>
+            )}
           </div>
           <div className="about-text">
             {site.about.map((paragraph) => (

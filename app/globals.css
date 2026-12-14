@@ -776,6 +776,30 @@ p {
   padding-bottom: 72px;
   border-bottom: 1px solid var(--line);
 }
+.about-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.about-profile img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+.about-name {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 500;
+}
+.about-role {
+  color: var(--muted);
+  font-size: 14px;
+}
 .about-text {
   display: grid;
   gap: 18px;
