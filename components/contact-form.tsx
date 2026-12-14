@@ -83,7 +83,7 @@ export function ContactForm({ deliveryReady }: { deliveryReady: boolean }) {
           <label htmlFor="contact-website">Website</label>
           <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
-        <button className="btn primary contact-submit" type="submit" disabled={!deliveryReady || state.status === "sending"}>
+        <button className="btn btn-primary contact-submit" type="submit" disabled={!deliveryReady || state.status === "sending"}>
           <Send size={17} aria-hidden="true" /> {state.status === "sending" ? "Sending..." : "Send enquiry"}
         </button>
         <p className={`contact-form-status ${state.status}`} role="status" aria-live="polite">

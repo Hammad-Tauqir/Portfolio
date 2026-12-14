@@ -12,18 +12,15 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="main-content" className="wrap contact-layout">
-      <section className="page-head">
-        <span className="eyebrow">Contact</span>
-        <h1>
-          Let’s build something
-          <br />
-          <span className="accent">genuinely useful.</span>
-        </h1>
+      <section className="page-head contact-head">
+        <p className="eyebrow">Contact</p>
+        <h1>Have a project in mind? Let’s talk.</h1>
+        <p>
+          Tell me what you need — a website, a web app, or an automation — and
+          I’ll come back with a clear plan.
+        </p>
       </section>
-      <section
-        className="contact-page"
-        aria-label="Contact information and form"
-      >
+      <section className="contact-card" aria-label="Contact information and form">
         <ContactContent />
       </section>
     </main>

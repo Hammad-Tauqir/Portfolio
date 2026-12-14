@@ -1,24 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/space-grotesk/400.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/dm-mono/500.css";
+import { Inter, Unbounded } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { site } from "@/config/site";
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-unbounded",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url || "http://localhost:3000"),
   title: {
-    default: `${site.name} — Full-Stack Developer & Automation Builder`,
+    default: `${site.name} — Full-Stack Developer & AI Automation`,
     template: `%s | ${site.name}`,
   },
   description: site.intro,
   openGraph: {
-    title: `${site.name} — Full-Stack Developer & Automation Builder`,
+    title: `${site.name} — Full-Stack Developer & AI Automation`,
     description: site.intro,
     type: "website",
     locale: "en_US",
@@ -26,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Full-Stack Developer & Automation Builder`,
+    title: `${site.name} — Full-Stack Developer & AI Automation`,
     description: site.intro,
   },
   icons: { icon: "/favicon.svg" },
@@ -35,15 +44,19 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light",
-  themeColor: "#f7f5ee",
+  colorScheme: "dark",
+  themeColor: "#0A0A0B",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${unbounded.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content

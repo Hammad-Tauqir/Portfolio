@@ -19,7 +19,7 @@ export function ContactContent() {
         )}
       />
       {site.email ? (
-        <a className="btn primary contact-email" href={`mailto:${site.email}`}>
+        <a className="btn btn-primary contact-email" href={`mailto:${site.email}`}>
           <Mail size={18} aria-hidden="true" />
           {site.email}
           <ArrowUpRight size={16} aria-hidden="true" />
@@ -30,7 +30,7 @@ export function ContactContent() {
         <CvLink />
       </div>
       <p className="contact-location">
-        <span className="pulse" aria-hidden="true" />
+        <span className="dot" aria-hidden="true" />
         <MapPin size={14} aria-hidden="true" />
         {site.location} · Open to development opportunities
       </p>

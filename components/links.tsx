@@ -1,17 +1,20 @@
 import { Download, ExternalLink } from "lucide-react";
 import { Github, Linkedin } from "./social-icons";
 import { site } from "@/config/site";
-export function CvLink({ compact = false }: { compact?: boolean }) {
+
+export function CvLink() {
   if (!site.cv) return null;
   return (
-    <a href={site.cv} download className={compact ? "navcta" : "btn secondary"}>
+    <a href={site.cv} download className="btn btn-outline">
       <Download size={15} aria-hidden="true" /> Download CV
     </a>
   );
 }
-export function SocialLinks() {
+
+/** Only profiles with a configured URL are rendered. */
+export function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <div className="social-links" aria-label="Social profiles">
+    <div className={`social-links ${className}`} aria-label="Social profiles">
       {[
         { name: "GitHub", url: site.github, Icon: Github },
         { name: "LinkedIn", url: site.linkedin, Icon: Linkedin },

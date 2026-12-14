@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { site } from "@/config/site";
 
 const items = [
-  { label: "Projects", href: "/projects" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/projects" },
   { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const menuRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => {
@@ -28,6 +28,7 @@ export function Navigation() {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [open]);
+
   return (
     <header className="site-header">
       <div className="wrap nav">
@@ -37,34 +38,40 @@ export function Navigation() {
           onClick={() => setOpen(false)}
           aria-label={`${site.name}, home`}
         >
-          <span className="brandmark" aria-hidden="true">
-            HT
-          </span>
-          <span className="brand-name">{site.name}</span>
+          hammad<span aria-hidden="true">/</span>
         </Link>
         <nav
           id="main-navigation"
-          className={`links ${open ? "open" : ""}`}
+          className={`nav-links${open ? " open" : ""}`}
           aria-label="Main navigation"
         >
           {items.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className={item.href === "/contact" ? "nav-contact" : undefined}
-              aria-current={pathname === item.href ? "page" : undefined}
+              aria-current={
+                pathname === item.href ||
+                (item.href === "/projects" && pathname.startsWith("/projects/"))
+                  ? "page"
+                  : undefined
+              }
               onClick={() => setOpen(false)}
             >
               {item.label}
-              {item.href === "/contact" && (
-                <ArrowUpRight size={15} aria-hidden="true" />
-              )}
             </Link>
           ))}
+          <Link
+            href="/contact"
+            className="btn btn-primary nav-cta"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            Start a project
+          </Link>
         </nav>
         <button
           ref={menuRef}
-          className="menu"
+          className="menu-toggle"
           type="button"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}

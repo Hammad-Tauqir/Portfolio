@@ -8,14 +8,14 @@ export default function ErrorPage({
 }) {
   return (
     <main className="wrap notfound" id="main-content">
-      <span className="eyebrow">SOMETHING WENT WRONG</span>
+      <p className="eyebrow">Something went wrong</p>
       <h1>Let&apos;s try that again.</h1>
       <p>The page could not be loaded.</p>
       <div className="actions">
-        <button className="btn primary" onClick={reset}>
+        <button className="btn btn-primary" onClick={reset}>
           Try again
         </button>
-        <Link className="btn secondary" href="/">
+        <Link className="btn btn-outline" href="/">
           Go home
         </Link>
       </div>
