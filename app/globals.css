@@ -78,6 +78,7 @@ h4 {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
+  text-wrap: balance;
 }
 p {
   margin: 0;
@@ -327,20 +328,23 @@ p {
    Home — hero
    ========================================================================== */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 56px;
-  padding-top: 64px;
-  padding-bottom: 88px;
+  padding-top: 56px;
 }
 .hero h1 {
-  margin-bottom: 26px;
-  font-size: clamp(36px, 4.6vw, 60px);
+  max-width: 1080px;
+  font-size: clamp(32px, 5vw, 64px);
+}
+.hero-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 56px;
+  margin-top: 32px;
 }
 .hero-intro {
+  flex: 1 1 380px;
   max-width: 540px;
-  margin-bottom: 38px;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.65;
@@ -350,86 +354,52 @@ p {
   flex-wrap: wrap;
   gap: 14px;
 }
-.hero-visual {
-  position: relative;
-}
-.hero-photo,
-.hero-mosaic {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
-}
-.hero-photo img {
-  object-fit: cover;
-  object-position: center top;
-}
-.hero-mosaic {
+.hero-work {
   display: grid;
-  grid-template-rows: 1.25fr 1fr;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 80% 0%, rgba(255, 178, 36, 0.16), transparent 55%),
-    var(--surface);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  margin-top: 56px;
 }
-.hero-shot {
+.hero-work a {
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--line-2);
   border-radius: 18px;
   background: var(--surface-2);
+  transition: border-color 0.25s;
 }
-.hero-shot:first-child {
-  grid-column: 1 / -1;
+.hero-work a:first-child {
+  grid-row: 1 / -1;
+  aspect-ratio: 16 / 10;
 }
-.hero-shot img {
+.hero-work a:hover {
+  border-color: var(--accent);
+}
+.hero-work img {
   object-fit: cover;
   object-position: top left;
-  opacity: 0.92;
 }
-.availability {
+.hero-work a:last-child img {
+  object-position: center;
+}
+.hero-work-name {
   position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-  display: flex;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: rgba(20, 20, 22, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 15px;
-  font-weight: 500;
-}
-
-/* Stats strip */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 24px;
-}
-.stats > div {
-  padding: 30px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.stat-value {
-  margin-bottom: 6px;
-  font-family: var(--display);
-  font-size: clamp(24px, 2.4vw, 32px);
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.02em;
   white-space: nowrap;
+  transition: color 0.2s;
 }
-.stat-label {
-  color: var(--muted);
-  font-size: 15px;
+.hero-work a:hover .hero-work-name {
+  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -604,6 +574,22 @@ p {
   overflow: hidden;
   border-radius: 18px;
 }
+.featured-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px;
+  border-radius: 18px;
+  background: var(--bg);
+}
+.featured-steps h4 {
+  margin-bottom: 28px;
+  font-size: 18px;
+  font-weight: 500;
+}
+.featured-steps .step-list {
+  gap: 20px;
+}
 .featured-body {
   display: flex;
   flex-direction: column;
@@ -775,30 +761,6 @@ p {
   gap: 24px 56px;
   padding-bottom: 72px;
   border-bottom: 1px solid var(--line);
-}
-.about-profile {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 32px;
-}
-.about-profile img {
-  flex: none;
-  width: 72px;
-  height: 72px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-}
-.about-name {
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 500;
-}
-.about-role {
-  color: var(--muted);
-  font-size: 14px;
 }
 .about-text {
   display: grid;
@@ -1547,12 +1509,6 @@ p {
   .service-grid {
     grid-template-columns: 1fr;
   }
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .stats > div:nth-child(-n + 2) {
-    border-bottom: 0;
-  }
   .case-facts.cols-3,
   .case-facts.cols-4 {
     grid-template-columns: 1fr 1fr;
@@ -1560,7 +1516,6 @@ p {
 }
 
 @media (max-width: 960px) {
-  .hero,
   .featured,
   .case-hero,
   .about-intro,
@@ -1570,14 +1525,13 @@ p {
     grid-template-columns: 1fr;
   }
   .hero {
-    gap: 48px;
     padding-top: 40px;
-  }
-  .hero-visual {
-    max-width: 520px;
   }
   .featured {
     gap: 8px;
+  }
+  .featured-steps {
+    order: 1;
   }
   .case-aside,
   .contact-head {
@@ -1644,23 +1598,33 @@ p {
   .project-pagination {
     grid-template-columns: 1fr;
   }
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-  .stats > div {
-    padding: 22px 0;
-  }
-  .stat-value {
-    font-size: 22px;
-  }
-  .stat-label {
-    font-size: 14px;
-  }
   .service-card {
     padding: 28px;
   }
+  .hero-work {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .hero-work a {
+    aspect-ratio: 16 / 10;
+  }
+  .hero-work a:first-child {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .hero-work-name {
+    left: 8px;
+    bottom: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
   .featured {
     padding: 14px;
+  }
+  .featured-steps {
+    padding: 24px 18px;
   }
   .featured-body {
     padding: 16px 6px 6px;
@@ -1705,19 +1669,14 @@ p {
   }
 }
 
-@media (max-width: 420px) {
-  .hero h1 {
-    font-size: 32px;
-  }
-  .stats {
+@media (max-width: 520px) {
+  .hero-work {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
-  .stats > div {
-    border-bottom: 0;
-  }
-  .stats > div:last-child {
-    border-bottom: 1px solid var(--line);
-  }
+}
+
+@media (max-width: 420px) {
   .actions .btn {
     width: 100%;
   }
