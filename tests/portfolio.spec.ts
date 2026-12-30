@@ -89,23 +89,21 @@ test("navigation works across routes", async ({ page, isMobile }) => {
     ).toBeFocused();
   }
 });
-test("home features the voice agent demo and links to every project", async ({
+test("home features the voice agent project and links to every project", async ({
   page,
 }) => {
   await page.goto("/");
-  const demo = page.getByRole("link", { name: "Watch AI agent demo" });
-  await expect(demo).toHaveAttribute(
-    "href",
-    "/projects/ai-voice-receptionist#demo-video",
-  );
+  const lead = page.getByRole("link", { name: "View AI agent project" });
+  await expect(lead).toHaveAttribute("href", "/projects/ai-voice-receptionist");
   await expect(page.locator("#work .featured")).toHaveCount(1);
   await expect(page.locator("#work .workcard")).toHaveCount(4);
   await page.getByRole("link", { name: /All 6 projects/ }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await page.goto("/");
-  await demo.click();
-  await expect(page).toHaveURL(/\/projects\/ai-voice-receptionist#demo-video$/);
-  await expect(page.locator("#demo-video iframe")).toBeVisible();
+  await lead.click();
+  await expect(page).toHaveURL(/\/projects\/ai-voice-receptionist$/);
+  await expect(page.locator("#demo-video")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Watch Demo" })).toHaveCount(0);
 });
 test("contact form submits and reports delivery status", async ({
   page,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/config/site";
 import { skills } from "@/data/skills";
 import { experience } from "@/data/experience";
@@ -21,36 +21,35 @@ const selectedWork = projects.filter(
   (project) => project.featured && project.slug !== leadSlug,
 );
 
-/** Shown in the hero until a profile photo is configured in config/site.ts. */
-const heroShots = [
+/** Real product screens under the headline. The first one is shown large. */
+const heroWork = [
   {
-    src: "/images/projects/ai-receptionist.webp",
-    alt: "AI Receptionist landing page and chat interface",
+    slug: "design-review-client-feedback",
+    name: "Design Review Platform",
+    src: "/images/projects/design-review-canvas-demo.png",
+    alt: "Review canvas with mobile screens, comment pins and a comments panel",
   },
   {
+    slug: "concept-science-academy",
+    name: "Concept Science Academy",
     src: "/images/projects/academy-dashboard.png",
-    alt: "Concept Science Academy dashboard with fee collection summaries",
+    alt: "Academy dashboard with student counts and fee collection",
   },
   {
-    src: "/images/projects/design-review-dashboard.png",
-    alt: "Design review platform dashboard with a grid of client projects",
+    slug: "ai-receptionist",
+    name: "AI Receptionist",
+    src: "/images/projects/ai-receptionist.webp",
+    alt: "AI Receptionist website with its chat assistant open",
   },
-];
-
-const stats = [
-  { value: String(projects.length), label: "Detailed case studies" },
-  { value: "Web + AI", label: "Full stack and automation" },
-  { value: site.education.shortSchool, label: `${site.education.degree}, 2026` },
-  { value: "GMT+5", label: site.location },
 ];
 
 export default function HomePage() {
   return (
     <main id="main-content">
       <section className="wrap hero" aria-label="Introduction">
-        <div className="hero-copy">
-          <p className="eyebrow">Full-stack developer · AI automation</p>
-          <h1>I turn business problems into web apps and AI agents that work.</h1>
+        <p className="eyebrow">Full-stack developer · AI automation</p>
+        <h1>I turn business problems into web apps and AI agents that work.</h1>
+        <div className="hero-lead">
           <p className="hero-intro">
             I’m Hammad, a developer from Lahore. I build full products with
             React, Next.js, Django and Node — and AI voice agents that answer
@@ -63,55 +62,34 @@ export default function HomePage() {
             {leadProject && (
               <Link
                 className="btn btn-outline btn-lg"
-                href={`/projects/${leadProject.slug}#demo-video`}
+                href={`/projects/${leadProject.slug}`}
               >
-                <Play size={16} className="icon-accent" fill="currentColor" aria-hidden="true" />
-                Watch AI agent demo
+                View AI agent project
+                <ArrowUpRight size={17} className="icon-accent" aria-hidden="true" />
               </Link>
             )}
           </div>
         </div>
-
-        <div className="hero-visual">
-          {site.profileImage ? (
-            <div className="hero-photo">
+        <div className="hero-work">
+          {heroWork.map((item, index) => (
+            <Link key={item.slug} href={`/projects/${item.slug}`}>
               <Image
-                src={site.profileImage}
-                alt={`Portrait of ${site.name}`}
+                src={item.src}
+                alt={item.alt}
                 fill
-                sizes="(max-width: 960px) 100vw, 480px"
-                preload
+                sizes={
+                  index === 0
+                    ? "(max-width: 760px) 100vw, 720px"
+                    : "(max-width: 760px) 50vw, 400px"
+                }
+                preload={index === 0}
               />
-            </div>
-          ) : (
-            <div className="hero-mosaic" aria-label="Screens from recent projects" role="img">
-              {heroShots.map((shot, index) => (
-                <div className="hero-shot" key={shot.src}>
-                  <Image
-                    src={shot.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 960px) 100vw, 480px"
-                    preload={index === 0}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-          <p className="availability">
-            <span className="dot" aria-hidden="true" />
-            Available for new projects
-          </p>
+              <span className="hero-work-name">
+                {item.name} <ArrowUpRight size={14} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
         </div>
-      </section>
-
-      <section className="wrap stats" aria-label="At a glance">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <p className="stat-value">{stat.value}</p>
-            <p className="stat-label">{stat.label}</p>
-          </div>
-        ))}
       </section>
 
       <section className="wrap section" id="services">

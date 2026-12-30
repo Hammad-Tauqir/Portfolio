@@ -89,13 +89,20 @@ export function FeaturedProject({ project }: { project: Project }) {
   const href = `/projects/${project.slug}`;
   return (
     <article className="featured">
-      <Link className="featured-media" href={href} tabIndex={-1} aria-hidden="true">
-        <ProjectVisual
-          project={project}
-          priority
-          sizes="(max-width: 960px) 100vw, 640px"
-        />
-      </Link>
+      {project.howItWorks && !project.image ? (
+        <div className="featured-steps">
+          <h4>How it works</h4>
+          <ol className="step-list">
+            {project.howItWorks.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <Link className="featured-media" href={href} tabIndex={-1} aria-hidden="true">
+          <ProjectVisual project={project} sizes="(max-width: 960px) 100vw, 640px" />
+        </Link>
+      )}
       <div className="featured-body">
         <p className="eyebrow">Featured · {project.categories[0]}</p>
         <h3>
@@ -112,7 +119,10 @@ export function FeaturedProject({ project }: { project: Project }) {
               <Play size={14} aria-hidden="true" /> Watch demo
             </Link>
           ) : null}
-          <Link className="btn btn-outline btn-sm" href={href}>
+          <Link
+            className={`btn btn-sm ${hasVideo(project) ? "btn-outline" : "btn-primary"}`}
+            href={href}
+          >
             Case study <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
           <span className="featured-stack">{project.stack.slice(0, 3).join(" · ")}</span>
