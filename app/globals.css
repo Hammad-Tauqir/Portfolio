@@ -331,20 +331,28 @@ p {
   padding-top: 56px;
 }
 .hero h1 {
-  max-width: 1080px;
-  font-size: clamp(32px, 5vw, 64px);
+  font-size: clamp(32px, 4vw, 52px);
 }
-.hero-lead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 28px 56px;
-  margin-top: 32px;
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 26vw, 320px);
+  align-items: center;
+  gap: 56px;
+}
+.hero-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.hero-photo img {
+  object-fit: cover;
+  object-position: center top;
 }
 .hero-intro {
-  flex: 1 1 380px;
   max-width: 540px;
+  margin: 24px 0 32px;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.65;
@@ -1600,6 +1608,15 @@ p {
   }
   .service-card {
     padding: 28px;
+  }
+  .hero-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero-photo {
+    order: -1;
+    width: 120px;
+    aspect-ratio: 1;
   }
   .hero-work {
     grid-template-columns: 1fr 1fr;

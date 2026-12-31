@@ -17,6 +17,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/hammad-tauqir/",
   upwork: "",
   cv: "", // TODO: Add CV file to public/documents/hammad-tauqir-cv.pdf, then set '/documents/hammad-tauqir-cv.pdf'
+  profileImage: "/images/profile/hammad-tauqir.jpg",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, ""),
   education: {
     degree: "BS Computer Science",
