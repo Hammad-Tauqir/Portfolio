@@ -47,28 +47,41 @@ export default function HomePage() {
   return (
     <main id="main-content">
       <section className="wrap hero" aria-label="Introduction">
-        <p className="eyebrow">Full-stack developer · AI automation</p>
-        <h1>I turn business problems into web apps and AI agents that work.</h1>
-        <div className="hero-lead">
-          <p className="hero-intro">
-            I’m Hammad, a developer from Lahore. I build full products with
-            React, Next.js, Django and Node — and AI voice agents that answer
-            calls and book jobs for you.
-          </p>
-          <div className="actions">
-            <Link className="btn btn-primary btn-lg" href="/contact">
-              Start a project
-            </Link>
-            {leadProject && (
-              <Link
-                className="btn btn-outline btn-lg"
-                href={`/projects/${leadProject.slug}`}
-              >
-                View AI agent project
-                <ArrowUpRight size={17} className="icon-accent" aria-hidden="true" />
+        <div className="hero-top">
+          <div>
+            <p className="eyebrow">Full-stack developer · AI automation</p>
+            <h1>I turn business problems into web apps and AI agents that work.</h1>
+            <p className="hero-intro">
+              I’m Hammad, a developer from Lahore. I build full products with
+              React, Next.js, Django and Node — and AI voice agents that answer
+              calls and book jobs for you.
+            </p>
+            <div className="actions">
+              <Link className="btn btn-primary btn-lg" href="/contact">
+                Start a project
               </Link>
-            )}
+              {leadProject && (
+                <Link
+                  className="btn btn-outline btn-lg"
+                  href={`/projects/${leadProject.slug}`}
+                >
+                  View AI agent project
+                  <ArrowUpRight size={17} className="icon-accent" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </div>
+          {site.profileImage && (
+            <div className="hero-photo">
+              <Image
+                src={site.profileImage}
+                alt={`Portrait of ${site.name}`}
+                fill
+                sizes="(max-width: 760px) 120px, 320px"
+                preload
+              />
+            </div>
+          )}
         </div>
         <div className="hero-work">
           {heroWork.map((item, index) => (
